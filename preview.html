@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>AI Cat Rescue BD</title>
+  <style>
+    :root {
+      --bg: #f4f1eb;
+      --card: #fffcf8;
+      --ink: #1b1916;
+      --muted: #6e675e;
+      --line: #e4ddd3;
+      --teal: #0e6b63;
+      --urgent: #9c3b24;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #d9d3c8;
+      font-family: "Segoe UI", sans-serif;
+      color: var(--ink);
+    }
+    .phone {
+      width: 390px;
+      height: 780px;
+      background: var(--bg);
+      border-radius: 28px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid #c9c1b4;
+    }
+    .body { flex: 1; overflow: auto; padding: 54px 20px 20px; }
+    h1 { font-size: 28px; line-height: 1.15; margin: 0; }
+    .sub { color: var(--muted); margin: 4px 0 20px; font-size: 15px; line-height: 1.4; }
+    .label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--muted);
+      margin: 0 0 8px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+      text-align: left;
+      width: 100%;
+      font: inherit;
+      color: inherit;
+    }
+    button.card { cursor: pointer; }
+    .row { display: flex; justify-content: space-between; gap: 8px; align-items: center; }
+    .name { font-size: 16px; font-weight: 650; }
+    .copy { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
+    .meta { margin: 6px 0 0; color: var(--muted); font-size: 13px; }
+    .urgent { color: var(--urgent); font-size: 12px; font-weight: 700; }
+    .planned { color: var(--teal); font-size: 12px; font-weight: 700; }
+    .wrap { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .choice {
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 999px;
+      padding: 8px 12px;
+      font: inherit;
+      cursor: pointer;
+    }
+    .choice.on { background: var(--teal); border-color: var(--teal); color: #f7fffe; font-weight: 650; }
+    textarea {
+      width: 100%;
+      min-height: 96px;
+      border: 1px solid var(--line);
+      background: var(--card);
+      border-radius: 12px;
+      padding: 12px;
+      font: inherit;
+      resize: vertical;
+    }
+    .primary {
+      width: 100%;
+      margin-top: 12px;
+      background: var(--teal);
+      color: #f7fffe;
+      border: 0;
+      border-radius: 12px;
+      padding: 14px;
+      font: inherit;
+      font-size: 16px;
+      font-weight: 650;
+      cursor: pointer;
+    }
+    .back {
+      background: none;
+      border: 0;
+      color: var(--teal);
+      font: inherit;
+      font-weight: 650;
+      padding: 0 0 12px;
+      cursor: pointer;
+    }
+    .facts { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 0 14px; }
+    .fact {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--line);
+      font-size: 14px;
+    }
+    .fact span { color: var(--muted); }
+    .fact strong { font-weight: 650; text-align: right; }
+    .next { font-size: 18px; font-weight: 750; margin: 0; }
+    .logged { color: var(--teal); font-size: 14px; margin: 10px 0 0; }
+    .tabs {
+      display: flex;
+      border-top: 1px solid var(--line);
+      background: var(--card);
+      padding: 8px 0 16px;
+    }
+    .tabs button {
+      flex: 1;
+      background: none;
+      border: 0;
+      font: inherit;
+      font-weight: 650;
+      color: var(--muted);
+      padding: 8px;
+      cursor: pointer;
+    }
+    .tabs button.on { color: var(--teal); }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <div class="body" id="body"></div>
+    <div class="tabs" id="tabs"></div>
+  </div>
+  <script>
+    const areas = ["Shyamoli", "Farmgate", "Mohammadpur", "Dhanmondi", "Gulshan"];
+    const conditions = ["Injured", "Kittens", "Healthy adult", "Not sure"];
+    const events = ["Rabies vaccine", "Sterilization"];
+    const cats = [
+      { id: "farmgate-tabby", name: "Unnamed", area: "Tejgaon · Farmgate", color: "Grey tabby", sex: "Unknown", age: "Adult", owner: "None", sterilized: "Unknown", vaccine: "None recorded", status: "On street", next: "Rescue today", urgency: "Urgent", summary: "Limping, last seen under a car near Farmgate." },
+      { id: "shyamoli-adult", name: "Unnamed", area: "Mohammadpur · Shyamoli", color: "Black-and-white, white chest", sex: "Female", age: "Adult", owner: "None", sterilized: "No", vaccine: "None recorded", status: "On street", next: "Sterilization day", urgency: "Planned", summary: "Three reports this week from the same market lane." },
+      { id: "dhanmondi-kitten", name: "Misti", area: "Dhanmondi", color: "Orange tabby", sex: "Female", age: "Kitten", owner: "None", sterilized: "No", vaccine: "First dose recorded", status: "In foster", next: "Find a home", urgency: "Ready", summary: "Social with people. Foster says she can be placed." }
+    ];
+
+    const state = {
+      tab: "queue",
+      catId: null,
+      reports: [],
+      area: areas[0],
+      condition: conditions[0],
+      note: "",
+      event: events[0],
+      logged: {}
+    };
+
+    const body = document.getElementById("body");
+    const tabs = document.getElementById("tabs");
+
+    function esc(value) {
+      return String(value)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;");
+    }
+
+    function render() {
+      const cat = cats.find((item) => item.id === state.catId);
+      body.innerHTML = cat ? catView(cat) : state.tab === "report" ? reportView() : state.tab === "rehome" ? rehomeView() : queueView();
+      tabs.hidden = Boolean(cat);
+      tabs.innerHTML = ["queue", "report", "rehome"].map((id) => {
+        const label = id[0].toUpperCase() + id.slice(1);
+        return `<button class="${state.tab === id ? "on" : ""}" data-tab="${id}">${label}</button>`;
+      }).join("");
+      body.querySelectorAll("[data-open]").forEach((node) => {
+        node.onclick = () => { state.catId = node.dataset.open; state.event = events[0]; render(); };
+      });
+      body.querySelectorAll("[data-area]").forEach((node) => {
+        node.onclick = () => { state.area = node.dataset.area; render(); };
+      });
+      body.querySelectorAll("[data-condition]").forEach((node) => {
+        node.onclick = () => { state.condition = node.dataset.condition; render(); };
+      });
+      body.querySelectorAll("[data-event]").forEach((node) => {
+        node.onclick = () => { state.event = node.dataset.event; render(); };
+      });
+      const note = body.querySelector("#note");
+      if (note) note.oninput = () => { state.note = note.value; };
+      const save = body.querySelector("#save");
+      if (save) save.onclick = () => {
+        state.reports.unshift({ area: state.area, condition: state.condition, note: state.note.trim() });
+        state.note = "";
+        state.tab = "queue";
+        render();
+      };
+      const back = body.querySelector("#back");
+      if (back) back.onclick = () => { state.catId = null; render(); };
+      const add = body.querySelector("#add-event");
+      if (add) add.onclick = () => {
+        state.logged[state.catId] = [state.event, ...(state.logged[state.catId] || [])];
+        render();
+      };
+      tabs.querySelectorAll("[data-tab]").forEach((node) => {
+        node.onclick = () => { state.tab = node.dataset.tab; render(); };
+      });
+    }
+
+    function queueView() {
+      const open = cats.filter((cat) => cat.urgency !== "Ready").map((cat) => `
+        <button class="card" data-open="${cat.id}">
+          <div class="row">
+            <div class="name">${esc(cat.area)}</div>
+            <div class="${cat.urgency === "Urgent" ? "urgent" : "planned"}">${esc(cat.urgency)}</div>
+          </div>
+          <p class="copy">${esc(cat.summary)}</p>
+          <p class="meta">${esc(cat.next)}</p>
+        </button>`).join("");
+      const fresh = state.reports.map((report) => `
+        <div class="card">
+          <div class="name">${esc(report.area)}</div>
+          <p class="copy">${esc(report.condition)}</p>
+          ${report.note ? `<p class="meta">${esc(report.note)}</p>` : ""}
+        </div>`).join("");
+      return `
+        <h1>Dhaka queue</h1>
+        <p class="sub">Injury first. Exact spots stay off this list.</p>
+        <p class="label">OPEN CASES</p>
+        ${open}
+        ${fresh ? `<p class="label">JUST REPORTED</p>${fresh}` : ""}`;
+    }
+
+    function reportView() {
+      const areaButtons = areas.map((area) => `<button class="choice ${area === state.area ? "on" : ""}" data-area="${esc(area)}">${esc(area)}</button>`).join("");
+      const conditionButtons = conditions.map((condition) => `<button class="choice ${condition === state.condition ? "on" : ""}" data-condition="${esc(condition)}">${esc(condition)}</button>`).join("");
+      return `
+        <h1>Report a cat</h1>
+        <p class="sub">One photo later. Area and condition for now.</p>
+        <p class="label">LOCALITY</p>
+        <div class="wrap">${areaButtons}</div>
+        <p class="label">CONDITION</p>
+        <div class="wrap">${conditionButtons}</div>
+        <p class="label">NOTE</p>
+        <textarea id="note" placeholder="Black and white, under a grey car">${esc(state.note)}</textarea>
+        <button class="primary" id="save">Save report</button>`;
+    }
+
+    function catView(cat) {
+      const rows = ["color", "age", "sex", "owner", "status", "sterilized", "vaccine"].map((key) => `
+        <div class="fact"><span>${key[0].toUpperCase() + key.slice(1)}</span><strong>${esc(cat[key])}</strong></div>`).join("");
+      const eventButtons = events.map((event) => `<button class="choice ${event === state.event ? "on" : ""}" data-event="${esc(event)}">${esc(event)}</button>`).join("");
+      const logged = (state.logged[cat.id] || []).map((item) => `<p class="logged">Recorded · ${esc(item)}</p>`).join("");
+      return `
+        <button class="back" id="back">Back to queue</button>
+        <h1>${esc(cat.name)}</h1>
+        <p class="sub">${esc(cat.area)}</p>
+        <div class="facts">${rows}</div>
+        <p class="label" style="margin-top:20px">NEXT ACTION</p>
+        <p class="next">${esc(cat.next)}</p>
+        <p class="copy">${esc(cat.summary)}</p>
+        <p class="label" style="margin-top:20px">CLINIC EVENT</p>
+        <div class="wrap">${eventButtons}</div>
+        <button class="primary" id="add-event">Add to this cat</button>
+        ${logged}`;
+    }
+
+    function rehomeView() {
+      const ready = cats.filter((cat) => cat.urgency === "Ready").map((cat) => `
+        <div class="card">
+          <div class="name">${esc(cat.name)}</div>
+          <p class="copy">${esc(cat.age)} · ${esc(cat.color)}</p>
+          <p class="meta">${esc(cat.area)} · ${esc(cat.vaccine)}</p>
+        </div>`).join("");
+      return `
+        <h1>Ready for a home</h1>
+        <p class="sub">Only cats a coordinator has marked ready. Street cats stay off this list.</p>
+        ${ready}`;
+    }
+
+    render();
+  </script>
+</body>
+</html>

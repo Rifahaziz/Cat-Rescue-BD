@@ -1,0 +1,15 @@
+{
+  "expo": {
+    "name": "AI Cat Rescue BD",
+    "slug": "cat-rescue-bd",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "bd.catrescue.app"
+    },
+    "android": {
+      "package": "bd.catrescue.app"
+    }
+  }
+}
