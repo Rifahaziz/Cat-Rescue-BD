@@ -1,0 +1,62 @@
+export const AREAS = [
+  "Shyamoli",
+  "Farmgate",
+  "Mohammadpur",
+  "Dhanmondi",
+  "Gulshan",
+];
+
+export const CONDITIONS = [
+  { id: "injured", label: "Injured" },
+  { id: "kittens", label: "Kittens" },
+  { id: "healthy", label: "Healthy adult" },
+  { id: "unsure", label: "Not sure" },
+];
+
+export const CATS = [
+  {
+    id: "farmgate-tabby",
+    name: "Unnamed",
+    area: "Tejgaon · Farmgate",
+    color: "Grey tabby",
+    sex: "Unknown",
+    age: "Adult",
+    owner: "None",
+    sterilized: "Unknown",
+    vaccine: "None recorded",
+    status: "On street",
+    next: "Rescue today",
+    urgency: "Urgent",
+    summary: "Limping, last seen under a car near Farmgate.",
+  },
+  {
+    id: "shyamoli-adult",
+    name: "Unnamed",
+    area: "Mohammadpur · Shyamoli",
+    color: "Black-and-white, white chest",
+    sex: "Female",
+    age: "Adult",
+    owner: "None",
+    sterilized: "No",
+    vaccine: "None recorded",
+    status: "On street",
+    next: "Sterilization day",
+    urgency: "Planned",
+    summary: "Three reports this week from the same market lane.",
+  },
+  {
+    id: "dhanmondi-kitten",
+    name: "Misti",
+    area: "Dhanmondi",
+    color: "Orange tabby",
+    sex: "Female",
+    age: "Kitten",
+    owner: "None",
+    sterilized: "No",
+    vaccine: "First dose recorded",
+    status: "In foster",
+    next: "Find a home",
+    urgency: "Ready",
+    summary: "Social with people. Foster says she can be placed.",
+  },
+];
